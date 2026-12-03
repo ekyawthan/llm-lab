@@ -21,7 +21,7 @@ PyTorch is not installed in the available Python environment. The downloadable P
 
 The source PDF was read for Chapters 1 and 2: printed pages 1–16 and 17–49 (PDF pages 23–38 and 39–71). Chapter 3 uses the user's supplied detailed chapter notes. Original explanations distinguish actual calculations from illustrative demos. No book PDF or full extracted text is included in this repository or package.
 
-Prepared for GitHub Pages; no GitHub repository was created or published.
+Initial creation prepared files for GitHub Pages. Publication configuration is recorded below.
 
 # Completion of Chapters 4–7 — 2026-12-02
 
@@ -46,4 +46,8 @@ All seven main chapters are now available. New material follows the attached boo
 - Reload restores the chosen lesson, and the consistent lesson picker/Next/Previous flow remains active. Browser console after the final flow reported no errors.
 
 ## Remaining limits
-No pretrained GPT or PyTorch model was downloaded or run in the browser. Neural-network Python examples have not been runtime-tested with PyTorch here because it is unavailable in the environment; browser experiments perform explicitly labeled small JavaScript calculations. No actual spam classification, model fine-tuning or LLM judging was performed. Recorded training/accuracy/judge results are labeled as book observations. No GitHub publication has been performed.
+No pretrained GPT or PyTorch model was downloaded or run in the browser. Neural-network Python examples have not been runtime-tested with PyTorch here because it is unavailable in the environment; browser experiments perform explicitly labeled small JavaScript calculations. No actual spam classification, model fine-tuning or LLM judging was performed. Recorded training/accuracy/judge results are labeled as book observations. GitHub publication configuration is recorded below.
+
+# GitHub publication — 2026-12-02
+
+Source committed and pushed to https://github.com/ekyawthan/llm-lab. GitHub Pages uses the main branch root, with HTTPS enforced, at https://ekyawthan.github.io/llm-lab/. The user explicitly requested repository creation and publication. Local agent planning notes, the book PDF, temporary chapter extracts and ZIP archives are excluded from the repository.

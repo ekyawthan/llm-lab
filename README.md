@@ -1,5 +1,9 @@
 # LLM Lab
 
+**Live site:** https://ekyawthan.github.io/llm-lab/
+
+**Repository:** https://github.com/ekyawthan/llm-lab
+
 An independent, interactive learning companion for *Build a Large Language Model (From Scratch)* by Sebastian Raschka. The book hub is ready to grow chapter by chapter; **All seven main chapters are implemented**, with guided navigation that shows one lesson at a time.
 
 ## Open locally
@@ -21,7 +25,7 @@ Then visit `http://localhost:8000`. Browser-saved progress is specific to that b
 5. Select your uploaded branch (usually `main`) and the **/ (root)** folder, then save.
 6. When GitHub finishes deployment, open the URL shown in Pages settings.
 
-There is no build command and no dependency installation. Relative links support both project sites (`username.github.io/repository/`) and account sites (`username.github.io/`). Nothing has been uploaded or published by this task.
+There is no build command and no dependency installation. Relative links support both project sites (`username.github.io/repository/`) and account sites (`username.github.io/`). This repository is configured to publish its `main` branch from the root folder.
 
 ## Learning features
 
