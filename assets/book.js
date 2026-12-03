@@ -1,0 +1,11 @@
+/* Add a URL to make another static chapter available in the hub. */
+const chapters=[
+ {number:1,title:'Understanding large language models',description:'What a language model is, how it learns, and how it generates text.',url:'chapters/01-foundations/index.html',tasks:6},
+ {number:2,title:'Working with text data',description:'Turn text into tokens, training examples and input vectors.',url:'chapters/02-text-data/index.html',tasks:8},
+ {number:3,title:'Coding attention mechanisms',description:'See how tokens share information to build context.',url:'chapters/03-attention/index.html',tasks:10},
+ {number:4,title:'Implementing a GPT model from scratch',description:'Assemble normalization, feed-forward layers, shortcuts and attention into GPT.',url:'chapters/04-gpt/index.html',tasks:8},
+ {number:5,title:'Pretraining on unlabeled data',description:'Measure loss, update weights, control decoding and reuse checkpoints.',url:'chapters/05-pretraining/index.html',tasks:8},
+ {number:6,title:'Fine-tuning for classification',description:'Prepare SMS data and adapt GPT to predict ham or spam.',url:'chapters/06-classification/index.html',tasks:8},
+ {number:7,title:'Fine-tuning to follow instructions',description:'Format instruction data, mask padded targets and evaluate responses.',url:'chapters/07-instructions/index.html',tasks:8}
+];
+chapters.forEach(c=>{const el=document.createElement(c.url?'a':'div');el.className='chapter-row'+(c.url?' available':' planned');if(c.url)el.href=c.url;let progress='',started=false;try{const data=JSON.parse(localStorage.getItem(`llmlab.ch${c.number}.mastery`)||'[]');const step=localStorage.getItem(`llmlab.ch${c.number}.lesson`);started=!!step&&step!=='overview';const count=Array.isArray(data)?data.slice(0,c.tasks).filter(x=>x===true).length:0;if(count)progress=`<span class="row-progress">${count} / ${c.tasks} practice tasks completed</span>`}catch{}el.innerHTML=`<span class="chapter-number">${String(c.number).padStart(2,'0')}</span><div><h3>${c.title}</h3>${c.description?`<p>${c.description}</p>`:''}${progress}</div><span class="chapter-status">${c.url?(started?'Continue':'Start chapter'):'Planned'}</span>`;document.getElementById(c.url?'chapter-list':'upcoming-chapters').append(el)});

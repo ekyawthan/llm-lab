@@ -1,0 +1,8 @@
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.Chapter6Math=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+function balanceSplit(ham,spam){if(![ham,spam].every(n=>Number.isInteger(n)&&n>0))throw new Error('Counts must be positive integers.');const perClass=Math.min(ham,spam),total=2*perClass,train=Math.floor(total*.7),validation=Math.floor(total*.1);return {perClass,total,removed:ham+spam-total,train,validation,test:total-train-validation}}
+function pad(ids,length,padId=50256){if(!Number.isInteger(length)||length<1)throw new Error('Length must be a positive integer.');return ids.slice(0,length).concat(Array(Math.max(0,length-ids.length)).fill(padId))}
+function lastPosition(batch){return batch.map(sequence=>sequence[sequence.length-1].slice())}
+function evaluate(logits,targets){if(!logits.length||logits.length!==targets.length)throw new Error('Use one target per example.');let loss=0,correct=0;const predictions=[],probabilities=[];logits.forEach((row,i)=>{if(row.length!==2||!row.every(Number.isFinite)||![0,1].includes(targets[i]))throw new Error('Use two finite logits and a 0/1 target.');const max=Math.max(...row),sum=row.reduce((s,x)=>s+Math.exp(x-max),0);probabilities.push(row.map(x=>Math.exp(x-max)/sum));const prediction=row[1]>row[0]?1:0;predictions.push(prediction);correct+=Number(prediction===targets[i]);loss+=max-row[targets[i]]+Math.log(sum)});return {predictions,probabilities,loss:loss/logits.length,accuracy:correct/logits.length}}
+return {balanceSplit,pad,lastPosition,evaluate};
+});
